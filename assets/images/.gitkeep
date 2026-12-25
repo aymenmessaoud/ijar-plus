@@ -1,0 +1,10 @@
+# Images directory for app assets
+# Add your property images, icons, and other visual assets here
+# 
+# Supported formats: .jpg, .png, .gif
+# Maximum size: 10MB per image
+#
+# Example usage:
+# - Property photos in property_detail_screen.dart
+# - Avatar images for user profiles
+# - Icon set for navigation bars

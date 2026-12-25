@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1",
+    "title": "أpartment في دبي Marina",
+    "location": "Dubai Marina",
+    "address": "Marina Walk, Dubai",
+    "price": 180000,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "type": "Apartment"
+  },
+  {
+    "id": "2",
+    "title": "فلل في أبوظبي Yas Island",
+    "location": "Abu Dhabi",
+    "address": "Yas Island, Abu Dhabi",
+    "price": 350000,
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "type": "Villa"
+  },
+  {
+    "id": "3",
+    "title": "Penthouse في الشارقة Al Majaz",
+    "location": "Sharjah",
+    "address": "Al Majaz, Sharjah",
+    "price": 450000,
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "type": "Penthouse"
+  }
+]
