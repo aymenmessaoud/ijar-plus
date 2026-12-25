@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IJAR+ - Live Mobile &amp; Tablet Preview</title>
+<style>
+  :root {
+    --navy: #182840;
+    --navy-dark: #0F1A2B;
+    --gold: #C0A058;
+    --beige: #FAF8F5;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: radial-gradient(circle at top, #1f3556 0%, var(--navy-dark) 75%);
+    color: var(--white);
+  }
+  .topbar {
+    height: 52px;
+    background: rgba(15, 26, 43, 0.92);
+    border-bottom: 1.5px solid var(--gold);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .brand span {
+    color: var(--white);
+    font-weight: 500;
+    margin-right: 8px;
+    font-size: 13px;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    background: var(--navy);
+    color: var(--white);
+    border: 1px solid rgba(192, 160, 88, 0.55);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+  .btn:hover {
+    border-color: var(--gold);
+    background: #223859;
+  }
+  .btn.active {
+    background: var(--gold);
+    color: var(--navy-dark);
+    border-color: var(--gold);
+  }
+  .stage {
+    height: calc(100vh - 52px);
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .device {
+    position: relative;
+    background: #0a1019;
+    border: 3px solid #2b4266;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(192, 160, 88, 0.35);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: width 0.25s ease, height 0.25s ease, border-radius 0.25s ease;
+  }
+  .device.phone {
+    width: min(395px, 92vw);
+    height: min(820px, calc(100vh - 88px));
+    border-radius: 34px;
+    padding: 12px 10px 10px;
+  }
+  .device.tablet {
+    width: min(768px, 94vw);
+    height: min(860px, calc(100vh - 88px));
+    border-radius: 24px;
+    padding: 12px;
+  }
+  .device.full {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    padding: 0;
+    border: 1px solid rgba(192, 160, 88, 0.35);
+  }
+  .notch {
+    height: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+  .device.full .notch { display: none; }
+  .notch-bar {
+    width: 72px;
+    height: 5px;
+    background: #273750;
+    border-radius: 10px;
+  }
+  iframe {
+    width: 100%;
+    flex: 1;
+    border: 0;
+    background: var(--beige);
+    border-radius: 22px;
+  }
+  .device.tablet iframe { border-radius: 14px; }
+  .device.full iframe { border-radius: 8px; }
+  .size-label {
+    font-size: 11px;
+    color: #c8d2e0;
+    margin-right: 6px;
+    direction: ltr;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">IJAR+ <span>معاينة العرض المباشر (ولاية بشار 08)</span></div>
+  <div class="controls">
+    <span class="size-label" id="sizeLabel">395 x 820</span>
+    <button class="btn active" id="btnPhone" onclick="setMode('phone')">هاتف</button>
+    <button class="btn" id="btnTablet" onclick="setMode('tablet')">تابلت</button>
+    <button class="btn" id="btnFull" onclick="setMode('full')">ملء الشاشة</button>
+    <button class="btn" onclick="reloadApp()">تحديث</button>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="device phone" id="device">
+    <div class="notch"><div class="notch-bar"></div></div>
+    <iframe id="appFrame" src="index.html" title="IJAR+ App"></iframe>
+  </div>
+</div>
+
+<script>
+  const device = document.getElementById('device');
+  const sizeLabel = document.getElementById('sizeLabel');
+  const frame = document.getElementById('appFrame');
+  const btns = {
+    phone: document.getElementById('btnPhone'),
+    tablet: document.getElementById('btnTablet'),
+    full: document.getElementById('btnFull')
+  };
+  const labels = {
+    phone: '395 x 820',
+    tablet: '768 x 860',
+    full: 'Fullscreen'
+  };
+  function setMode(mode) {
+    device.className = 'device ' + mode;
+    sizeLabel.textContent = labels[mode];
+    Object.keys(btns).forEach(k => btns[k].classList.toggle('active', k === mode));
+  }
+  function reloadApp() {
+    frame.src = frame.src;
+  }
+</script>
+</body>
+</html>
